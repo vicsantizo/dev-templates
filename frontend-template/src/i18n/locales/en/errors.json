@@ -1,0 +1,16 @@
+{
+  "VALIDATION_ERROR": "Some fields are not valid.",
+  "BAD_REQUEST": "The request could not be understood.",
+  "NOT_FOUND": "We could not find what you were looking for.",
+  "METHOD_NOT_ALLOWED": "This action is not supported.",
+  "CONFLICT": "This conflicts with the current state. Refresh and try again.",
+  "PAYLOAD_TOO_LARGE": "The file is too large.",
+  "INTERNAL_ERROR": "Something went wrong on our side. Please try again.",
+  "NETWORK_ERROR": "We could not reach the server. Check your connection.",
+  "STORAGE_FILE_NOT_FOUND": "The file no longer exists.",
+  "STORAGE_LINK_INVALID": "This download link is not valid.",
+  "STORAGE_LINK_EXPIRED": "This download link has expired.",
+  "EXAMPLE_NOT_FOUND": "This example no longer exists.",
+  "EXAMPLE_ATTACHMENT_NOT_FOUND": "This example has no file attached.",
+  "EXAMPLE_ATTACHMENT_EMPTY": "The file is empty."
+}

@@ -1,0 +1,30 @@
+# Default:      docker compose up        -> Vite dev server with HMR on http://localhost:5173
+# Production:   docker compose --profile preview up --build   -> the nginx image on http://localhost:3000
+#
+# Start the backend first (backend repo: ./mvnw spring-boot:run or docker compose --profile full up -d).
+# The browser calls it at VITE_API_URL; its CORS settings allow both origins above.
+name: frontend-template
+
+services:
+  # Source is bind-mounted, so saving a file on the host hot-reloads the browser.
+  frontend:
+    build:
+      context: .
+      target: dev
+    ports: ['5173:5173'] # app and HMR websocket on the same port
+    volumes:
+      - .:/app
+      - node-modules:/app/node_modules # Linux node_modules stay in the container, never mixed with the host's
+    environment:
+      VITE_API_URL: ${VITE_API_URL:-http://localhost:8080}
+
+  preview:
+    profiles: [preview]
+    build:
+      context: .
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:8080}
+    ports: ['3000:80']
+
+volumes:
+  node-modules:

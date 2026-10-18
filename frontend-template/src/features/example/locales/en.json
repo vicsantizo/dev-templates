@@ -1,0 +1,23 @@
+{
+  "title": "Examples",
+  "empty": "No examples yet. Create the first one.",
+  "createdAt": "Created {{date, datetime}}",
+  "form": {
+    "title": "New example",
+    "name": "Name",
+    "description": "Description",
+    "submit": "Create",
+    "submitting": "Creating…",
+    "errors": {
+      "nameRequired": "Enter a name.",
+      "nameTooLong": "Use at most 100 characters.",
+      "descriptionTooLong": "Use at most 500 characters."
+    }
+  },
+  "delete": "Delete",
+  "pagination": {
+    "previous": "Previous",
+    "next": "Next",
+    "summary": "Page {{page}} of {{pages}} · {{count}} examples"
+  }
+}

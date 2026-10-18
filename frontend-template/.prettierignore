@@ -1,0 +1,7 @@
+dist
+coverage
+pnpm-lock.yaml
+src/routeTree.gen.ts
+src/lib/api/schema.d.ts
+openapi/openapi.json
+.tanstack

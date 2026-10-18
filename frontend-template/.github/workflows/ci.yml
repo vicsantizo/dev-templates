@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Installs pnpm from package.json's packageManager (signature-checked), Node.js from .nvmrc,
+      # then runs `pnpm install --frozen-lockfile` with the supply-chain rules in pnpm-workspace.yaml.
+      - uses: pnpm/setup@fbda4c85fc2e1e08721cd8763afea8f48d60f024 # v3.0.0
+        with:
+          cache: true
+          require-lockfile: true
+      # Typecheck, lint, formatting, en/es translation parity, unit tests
+      - run: pnpm check
+      # The generated API types must match the committed spec (run pnpm api:generate after pnpm api:pull)
+      - run: pnpm api:generate && git diff --exit-code -- src/lib/api/schema.d.ts
+      - run: pnpm build
+        env:
+          VITE_API_URL: https://api.example.invalid

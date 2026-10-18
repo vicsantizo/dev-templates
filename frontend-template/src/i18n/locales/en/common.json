@@ -1,0 +1,20 @@
+{
+  "app": {
+    "name": "Frontend template",
+    "loading": "Loading…"
+  },
+  "nav": {
+    "home": "Home",
+    "examples": "Examples"
+  },
+  "home": {
+    "title": "It works",
+    "body": "React, TanStack Router and Query, Tailwind, shadcn/ui and i18next are wired up."
+  },
+  "language": {
+    "label": "Language",
+    "en": "English",
+    "es": "Español"
+  },
+  "notFound": "This page does not exist."
+}

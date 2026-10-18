@@ -1,0 +1,20 @@
+{
+  "app": {
+    "name": "Plantilla frontend",
+    "loading": "Cargando…"
+  },
+  "nav": {
+    "home": "Inicio",
+    "examples": "Ejemplos"
+  },
+  "home": {
+    "title": "Funciona",
+    "body": "React, TanStack Router y Query, Tailwind, shadcn/ui e i18next están configurados."
+  },
+  "language": {
+    "label": "Idioma",
+    "en": "English",
+    "es": "Español"
+  },
+  "notFound": "Esta página no existe."
+}

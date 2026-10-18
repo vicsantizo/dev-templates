@@ -1,0 +1,23 @@
+{
+  "title": "Ejemplos",
+  "empty": "Todavía no hay ejemplos. Crea el primero.",
+  "createdAt": "Creado {{date, datetime}}",
+  "form": {
+    "title": "Nuevo ejemplo",
+    "name": "Nombre",
+    "description": "Descripción",
+    "submit": "Crear",
+    "submitting": "Creando…",
+    "errors": {
+      "nameRequired": "Escribe un nombre.",
+      "nameTooLong": "Usa como máximo 100 caracteres.",
+      "descriptionTooLong": "Usa como máximo 500 caracteres."
+    }
+  },
+  "delete": "Eliminar",
+  "pagination": {
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "summary": "Página {{page}} de {{pages}} · {{count}} ejemplos"
+  }
+}
