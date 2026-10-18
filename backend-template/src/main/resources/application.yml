@@ -1,0 +1,36 @@
+# Shared settings. Environment-specific values live in application-local.yml and application-prod.yml.
+# Nothing here has a dev-only default, so a misconfigured deployment fails instead of using a dev value.
+spring:
+  application:
+    name: backend-template
+  profiles:
+    # ./mvnw spring-boot:run and the tests use "local". The Docker image sets SPRING_PROFILES_ACTIVE=prod.
+    default: local
+  threads:
+    virtual:
+      enabled: true
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+app:
+  # Origins allowed to call /api/** from a browser. Empty turns CORS off (frontend on the same origin).
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:}
+  storage:
+    # Which StorageService implementation runs: minio (default; any S3-compatible store) or filesystem.
+    type: ${STORAGE_TYPE:minio}
+    download-url-expiry: 15m
+    minio:
+      endpoint: ${MINIO_ENDPOINT:}
+      public-endpoint: ${MINIO_PUBLIC_ENDPOINT:}
+      access-key: ${MINIO_USER:}
+      secret-key: ${MINIO_PASSWORD:}
+      bucket: ${MINIO_BUCKET:}
+      create-bucket: ${MINIO_CREATE_BUCKET:false}
+    filesystem:
+      root: ${STORAGE_FILESYSTEM_ROOT:./data/files}
+      public-base-url: ${STORAGE_PUBLIC_BASE_URL:}
+      # At least 32 characters. .env.example has a dev-only value.
+      signing-secret: ${STORAGE_SIGNING_SECRET:}

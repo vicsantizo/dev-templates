@@ -1,0 +1,63 @@
+# Default:        docker compose up -d                       -> the services the app needs (run it with ./mvnw spring-boot:run)
+# Whole backend:  docker compose --profile full up -d --build
+# Reset data:     docker compose down -v
+#
+# ./mvnw spring-boot:run also starts this file by itself (spring-boot-docker-compose).
+# Credentials come from .env (copy .env.example); the defaults below are dev-only.
+# Images are pinned by digest; Renovate proposes updates.
+name: backend-template
+
+services:
+  # init:database:begin
+  mongodb:
+    image: mongo:9.0.4@sha256:dc28ed5a9d0fc616903c3f463bb1e53b92b49f441721b91926e87d90bf957ce8
+    ports: ["27017:27017"]
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER:-app}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD:-app-dev-password}
+    volumes: [mongo-data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 10
+
+  # init:database:end
+  # The official minio/minio images are no longer published; this is Chainguard's free build.
+  # It has no shell or mc, so there is no healthcheck: the app retries until MinIO answers.
+  minio:
+    image: cgr.dev/chainguard/minio@sha256:709099319add48dfb44aa596a7070d3ddd8dd04d7ae881765719aec29df9e510
+    command: ["server", "/data", "--console-address", ":9001"]
+    ports: ["9000:9000", "9001:9001"] # S3 API, web console
+    environment:
+      MINIO_ROOT_USER: ${MINIO_USER:-minio}
+      MINIO_ROOT_PASSWORD: ${MINIO_PASSWORD:-minio-dev-password}
+    volumes: [minio-data:/data]
+
+  backend:
+    profiles: [full]
+    build: .
+    ports: ["8080:8080"]
+    environment:
+      SPRING_PROFILES_ACTIVE: prod   # production config with dev values below, so the full profile behaves like a deployment
+      API_DOCS_ENABLED: "true"
+      MINIO_BUCKET: backend-template-files
+      # init:database:begin
+      SPRING_MONGODB_URI: mongodb://${MONGO_USER:-app}:${MONGO_PASSWORD:-app-dev-password}@mongodb:27017/backend-template?authSource=admin
+      # init:database:end
+      MINIO_ENDPOINT: http://minio:9000
+      MINIO_PUBLIC_ENDPOINT: http://localhost:9000 # presigned URLs must work from the browser
+      MINIO_USER: ${MINIO_USER:-minio}
+      MINIO_PASSWORD: ${MINIO_PASSWORD:-minio-dev-password}
+      MINIO_CREATE_BUCKET: "true"
+      CORS_ALLOWED_ORIGINS: http://localhost:5173,http://localhost:3000 # Vite dev server, frontend container
+    depends_on:
+      # init:database:begin
+      mongodb: { condition: service_healthy }
+      # init:database:end
+      minio: { condition: service_started }
+
+volumes:
+  # init:database:begin
+  mongo-data:
+  # init:database:end
+  minio-data:

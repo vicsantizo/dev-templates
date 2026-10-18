@@ -1,0 +1,20 @@
+# Production: every connection setting comes from the environment. A missing database URI stops startup;
+# missing storage settings fail when the storage backend is created (see MinioStorageConfig).
+# init:database:begin
+spring:
+  mongodb:
+    uri: ${SPRING_MONGODB_URI}
+# init:database:end
+
+logging:
+  # One JSON object per line (Elastic Common Schema), ready for any log collector.
+  structured:
+    format:
+      console: ecs
+
+# The spec and Swagger UI are off unless API_DOCS_ENABLED=true (e.g. on a staging environment).
+springdoc:
+  api-docs:
+    enabled: ${API_DOCS_ENABLED:false}
+  swagger-ui:
+    enabled: ${API_DOCS_ENABLED:false}

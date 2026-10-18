@@ -1,0 +1,18 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "docker:pinDigests", "helpers:pinGitHubActionDigests"],
+  "minimumReleaseAge": "7 days",
+  "internalChecksFilter": "strict",
+  "packageRules": [
+    {
+      "description": "Major upgrades wait for approval on the dependency dashboard",
+      "matchUpdateTypes": ["major"],
+      "dependencyDashboardApproval": true
+    },
+    {
+      "description": "OkHttp must match the version the MinIO SDK is built against; bump it together with io.minio:minio",
+      "matchPackageNames": ["com.squareup.okhttp3:okhttp-jvm"],
+      "enabled": false
+    }
+  ]
+}
