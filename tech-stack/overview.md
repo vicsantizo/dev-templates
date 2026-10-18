@@ -6,6 +6,8 @@ Oct 17, 2026 · @mac
 
 The system is a React 19 single-page app talking to a Spring Boot 4.1 API on Java 25, with MongoDB 9.0 for data and MinIO for file storage. This page holds the summary and the rules both sides share. Details live in [backend.md](backend.md) and [frontend.md](frontend.md).
 
+The templates, these notes and the skill live in the private [dev-templates](https://github.com/vicsantizo/dev-templates) repository: `backend-template/`, `frontend-template/`, `tech-stack/` and `skills/init-project/`.
+
 To start a new project, run `/init-project` in Claude Code and choose the parts:
 
 | Parts | You get |
@@ -16,7 +18,7 @@ To start a new project, run `/init-project` in Claude Code and choose the parts:
 | `frontend,backend` | Both repos, no database |
 | `frontend,backend,database` | Everything |
 
-The skill copies the templates, runs their `init.sh` scripts, makes a first local commit in each repo and runs the tests. Pushing to GitHub is a separate step it asks about first.
+The skill copies the templates, runs their `init.sh` scripts, makes a first local commit in each repo and runs the tests. Pushing to GitHub is a separate step it asks about first. It reads the templates from `~/Documents/projects` unless `INIT_PROJECT_TEMPLATES` points to another folder, such as your dev-templates clone.
 
 | Layer | Technology | Role |
 | --- | --- | --- |
@@ -64,7 +66,7 @@ Backend and frontend live in **separate repositories**, each with its own `docke
 | frontend | `docker compose up` | The Vite dev server with HMR on port 5173 |
 | either | `docker compose down -v` | Stops that repo's containers and wipes their data |
 
-Backend repo, `docker-compose.yml` (as in `backend-template`):
+Backend repo, `docker-compose.yml` (as in dev-templates' `backend-template/`):
 
 ```yaml
 name: backend-template

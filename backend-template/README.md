@@ -10,7 +10,7 @@ both templates, runs their `init.sh` scripts and verifies the result.
 
 **By hand:**
 
-1. Create the repository: **Use this template** on GitHub (or copy this folder).
+1. Copy this folder out of [dev-templates](https://github.com/vicsantizo/dev-templates) into a new folder named after the project, and run `git init` in it.
 2. Rename everything:
 
    ```bash

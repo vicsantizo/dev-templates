@@ -2,11 +2,11 @@
 
 ## New backend project
 
-Every backend starts from the `backend-template` repository, not Spring Initializr. It already holds everything in this document.
+Every backend starts from `backend-template/` in the private [dev-templates](https://github.com/vicsantizo/dev-templates) repository, not Spring Initializr. It already holds everything in this document.
 
 With Claude Code, `/init-project` does all of the steps below: you pick the parts (frontend, backend, database) and it creates and verifies the repos. By hand:
 
-1. Create the repo with **Use this template** on GitHub.
+1. Clone dev-templates once (`git clone git@github-vicsantizo:vicsantizo/dev-templates.git` on this Mac), copy the template to a folder named after the project with `cp -R dev-templates/backend-template orders-api`, and run `git init` in it.
 2. Run `./init.sh com.acme orders`. It sets the group id, artifact id and package (`com.acme.orders`), moves the sources, names the database and bucket after the project, and deletes itself. Add --no-database for a backend without MongoDB; that also removes the example feature.
 3. Run `cp .env.example .env`, then `./mvnw spring-boot:run`. Swagger UI is at `http://localhost:8080/swagger-ui.html`.
 4. Delete `features/example` once the first real feature exists.

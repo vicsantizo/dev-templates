@@ -2,11 +2,11 @@
 
 ## New frontend project
 
-Every frontend starts from the `frontend-template` repository. It already holds everything in this document, wired to the backend template's API.
+Every frontend starts from `frontend-template/` in the private [dev-templates](https://github.com/vicsantizo/dev-templates) repository. It already holds everything in this document, wired to the backend template's API.
 
 With Claude Code, `/init-project` does all of the steps below: you pick the parts (frontend, backend, database) and it creates and verifies the repos. By hand:
 
-1. Create the repo with **Use this template** on GitHub.
+1. Clone dev-templates once (`git clone git@github-vicsantizo:vicsantizo/dev-templates.git` on this Mac), copy the template to a folder named after the project with `cp -R dev-templates/frontend-template orders-web`, and run `git init` in it.
 2. Run `./init.sh orders-web`. It renames the package, page title and compose project, and deletes itself. Add --no-example to drop the example feature, which needs the backend's MongoDB example API.
 3. With the backend running on `:8080`, run `cp .env.example .env`, then `docker compose up` (Vite with HMR on `:5173`).
 4. Delete `features/example` and `routes/examples.tsx` once the first real feature exists.

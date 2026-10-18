@@ -27,7 +27,8 @@ backend's MongoDB example API, so it is kept only when the project has a databas
      templates; otherwise ask. Never create the repos inside a template folder.
 
 2. **Check the templates exist.** They live in `~/Documents/projects/backend-template` and
-   `~/Documents/projects/frontend-template` unless `INIT_PROJECT_TEMPLATES` points elsewhere. If one is missing, say
+   `~/Documents/projects/frontend-template` unless `INIT_PROJECT_TEMPLATES` points elsewhere (for example a clone of the
+   dev-templates repository, which holds both). If one is missing, say
    so and stop.
 
 3. **Create the repos** with the bundled script (it copies the templates, runs each template's `init.sh` with the
